@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ledger Room: what 18 big US banks reported, with receipts</title>
+<meta name="description" content="An automated newsroom that reads the SEC filings of 18 large US banks. Every number links to the official filing it came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the bank ledgers</a>
+
+<header class="mast">
+  <div class="mast-in">
+    <p class="mast-name"><a href="#/">The Ledger Room</a></p>
+    <nav aria-label="Sections"><a href="#banks">Banks</a><a href="#peers">Compare</a><a href="#desk">Data desk</a><a href="#how">How it works</a><a href="https://github.com/khushu-cs/the-ledger-room">Code</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro">
+    <h1>What 18 big US banks told the SEC, with a receipt for every number.</h1>
+    <p class="lede">An automated newsroom reads each bank's quarterly filings, checks the data and lays out the numbers that matter. Click <span class="rcpt-word">Receipt</span> next to any figure to see the exact filing it came from.</p>
+    <p class="stamp-line" id="stampLine"></p>
+  </section>
+
+  <section id="banks" aria-label="Bank ledgers">
+    <div class="tabs" role="tablist" aria-label="Choose a bank" id="tabs"></div>
+    <article class="ledger" id="ledger" role="tabpanel" aria-live="polite"></article>
+  </section>
+
+  <section id="peers" class="sec">
+    <div class="sec-head">
+      <h2>Side by side</h2>
+      <p>The latest quarter for every bank. Pick a number to compare; click a bank to open its ledger.</p>
+    </div>
+    <div class="metric-pick" role="group" aria-label="Number to compare" id="peerPick"></div>
+    <div class="peers" id="peerList"></div>
+  </section>
+
+  <section id="desk" class="sec">
+    <div class="sec-head">
+      <h2>The data desk</h2>
+      <p>Before anything is built on the data, the Reporter checks it. A failed check stops the run; warnings and notes are listed here so nothing is hidden.</p>
+    </div>
+    <div class="desk-sum" id="deskSum"></div>
+    <div class="desk" id="deskList"></div>
+  </section>
+
+  <section id="how" class="sec how">
+    <div class="sec-head"><h2>How it works</h2></div>
+    <div class="how-grid">
+      <div>
+        <h3>Where the numbers come from</h3>
+        <p>Every figure is an official number the bank tagged in its SEC filing, read from the SEC's free EDGAR data service. Nothing is typed in by hand and nothing is estimated.</p>
+        <p>Income and provisions are shown per quarter. When a filing only gives year-to-date totals, the quarter is worked out from them, for example the fourth quarter is the full year minus the first nine months. Those receipts show both filings.</p>
+      </div>
+      <div>
+        <h3>When the data is incomplete</h3>
+        <p>Banks don't all label numbers the same way, so each bank gets the one label with the best recent coverage, and the receipt names it. If a bank doesn't report a number in the standard data, the line is left blank rather than guessed.</p>
+        <p>In December 2026 the SEC's data service had no 2026 numbers for Citigroup, even though Citi had filed three quarterly reports. The Reporter noticed and read those numbers straight from Citi's filings instead.</p>
+      </div>
+      <div>
+        <h3>What's coming</h3>
+        <p>This is stage one: the data. Next, three AI agents take over. A Reporter, an Analyst and an Editor will write a briefing every Monday, with the Editor checking every number before it's published.</p>
+        <p class="fine">Not investment advice. The Ledger Room reports what banks filed; it doesn't recommend buying or selling anything.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="slip-wrap" id="slipWrap" hidden>
+  <div class="slip" role="dialog" aria-modal="true" aria-labelledby="slipTitle" id="slip" tabindex="-1"></div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<footer class="foot">
+  <p>Built by <a href="https://khushu-cs.github.io/">Khushi Patel</a> from public SEC EDGAR data. <span id="built"></span></p>
+  <p>The code, tests and data checks are <a href="https://github.com/khushu-cs/the-ledger-room">on GitHub</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

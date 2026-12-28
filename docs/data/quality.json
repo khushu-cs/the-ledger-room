@@ -1,0 +1,110 @@
+{
+ "built": "2026-12-28T20:59:54Z",
+ "checks": [
+  {
+   "level": "info",
+   "check": "schema",
+   "ticker": null,
+   "metric": null,
+   "message": "Every value has a bank, a metric, a quarter, a number and a filing ID, with no duplicates."
+  },
+  {
+   "level": "info",
+   "check": "restated",
+   "ticker": "BAC",
+   "metric": "netincome",
+   "message": "Bank of America restated its Q4 2024 net income: first reported $6.7 billion, now $6.5 billion."
+  },
+  {
+   "level": "info",
+   "check": "restated",
+   "ticker": "BAC",
+   "metric": "netincome",
+   "message": "Bank of America restated its Q2 2025 net income: first reported $7.1 billion, now $7.2 billion."
+  },
+  {
+   "level": "info",
+   "check": "restated",
+   "ticker": "BAC",
+   "metric": "netincome",
+   "message": "Bank of America restated its Q3 2025 net income: first reported $8.5 billion, now $8.3 billion."
+  },
+  {
+   "level": "warn",
+   "check": "freshness",
+   "ticker": "C",
+   "metric": null,
+   "message": "The SEC's structured data for Citigroup stops before its latest filings. Q1 2026, Q2 2026, Q3 2026 were read straight from Citigroup's own filings instead."
+  },
+  {
+   "level": "info",
+   "check": "coverage",
+   "ticker": "WFC",
+   "metric": "loans",
+   "message": "Wells Fargo doesn't report total loans in the SEC's standardized data, so it's left blank rather than guessed."
+  },
+  {
+   "level": "info",
+   "check": "coverage",
+   "ticker": "WFC",
+   "metric": "allowance",
+   "message": "Wells Fargo doesn't report allowance for credit losses in the SEC's standardized data, so it's left blank rather than guessed."
+  },
+  {
+   "level": "warn",
+   "check": "jump",
+   "ticker": "GS",
+   "metric": "allowance",
+   "message": "Goldman Sachs's allowance for credit losses moved -52% in Q4 2025. Check for a merger or a change in how it's reported."
+  },
+  {
+   "level": "warn",
+   "check": "freshness",
+   "ticker": "TFC",
+   "metric": "deposits",
+   "message": "Truist's total deposits stops at Q4 2025, but it has filed through Q3 2026."
+  },
+  {
+   "level": "warn",
+   "check": "gaps",
+   "ticker": "TFC",
+   "metric": "deposits",
+   "message": "Truist's total deposits is missing Q1 2025, Q2 2025, Q3 2025."
+  },
+  {
+   "level": "warn",
+   "check": "jump",
+   "ticker": "COF",
+   "metric": "allowance",
+   "message": "Capital One's allowance for credit losses moved +50% in Q2 2025. Check for a merger or a change in how it's reported."
+  },
+  {
+   "level": "warn",
+   "check": "jump",
+   "ticker": "SCHW",
+   "metric": "allowance",
+   "message": "Charles Schwab's allowance for credit losses moved +64% in Q4 2025. Check for a merger or a change in how it's reported."
+  },
+  {
+   "level": "warn",
+   "check": "sanity",
+   "ticker": "SCHW",
+   "metric": "allowance",
+   "message": "Charles Schwab's allowance is 0.05% of loans in Q3 2026, outside the usual 0.1% to 10%. That can be normal for loans backed by collateral, but it's worth a look."
+  },
+  {
+   "level": "warn",
+   "check": "jump",
+   "ticker": "FITB",
+   "metric": "loans",
+   "message": "Fifth Third's total loans moved +44% in Q1 2026. Check for a merger or a change in how it's reported."
+  },
+  {
+   "level": "info",
+   "check": "restated",
+   "ticker": "MTB",
+   "metric": "loans",
+   "message": "M&T restated its Q4 2025 total loans: first reported $138.7 billion, now $137.6 billion."
+  }
+ ]
+}
